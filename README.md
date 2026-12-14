@@ -8,11 +8,35 @@
 
 英文 *draft* 意为「初稿」。**DRAFT** 也由五个关键词的首字母组成，分别是 **D**ata（数据）、**R**esearch（研究）、**A**nalysis（分析）、**F**igures（图表）和 **T**ext（文本）。
 
-[DataSense](https://www.datasense.cc/?utm_source=github&utm_medium=readme) 是一个 AI 数据分析与论文写作平台。你可以在这里选择服务、整理研究需求，再带着需求单前往主站。
+这个仓库有两个可离线使用的工具。用 [draft.py](draft.py) 把 CSV 转成带图表的统计报告，或用 [brief.html](brief.html) 整理研究需求。两个工具都不需要账号、API 密钥或联网。
 
-手里有一份问卷，想知道两组人的回答相差多少？选**数据分析**。已经算好了结果，只想做一张汇报图？选**绘图**。如果想把研究方法、结果和讨论写成初稿，再按投稿或分章要求选择**期刊论文**或**学位论文**。
+## 快速开始 · 用 Python 生成一份统计报告
 
-这个仓库开放了可离线运行的需求整理工具、六组虚构示例和架构图源文件。统计计算、论文生成和制图服务在主站运行，核心脚本和后台服务不随仓库分发。
+[下载仓库 ZIP](https://github.com/YRD666/ai-draft/archive/refs/heads/main.zip) 并解压，在解压后的目录运行以下命令。使用 Python 3.9 或更高版本，无需安装第三方包。Windows 用户可将 `python3` 换成 `py`。
+
+```bash
+python3 draft.py examples/lunch.csv --value 等候分钟 --group 窗口
+```
+
+用浏览器打开生成的 `report.html`。[示例数据](examples/lunch.csv) 是虚构的食堂排队记录。12 条记录中有 1 条缺少等候时间，三个窗口的平均等候时间分别为 5、8 和 12 分钟。第二个窗口只用 3 条有效记录计算平均值。
+
+![示例报告，展示各窗口的平均等候时间、有效记录数、缺失数、中位数和范围](assets/report.png)
+
+### 换成自己的数据
+
+准备一份带表头的 UTF-8 CSV 文件。用 `--value` 指定数值列，省略 `--group` 就能查看全表的汇总结果。用 `-o` 指定新的输出路径，程序会保留已有文件。
+
+```bash
+python3 draft.py examples/lunch.csv --value 满意度 -o satisfaction.html
+```
+
+- 空字段、`NA`、`N/A`、`null` 和 `NaN` 计为缺失，数值 0 参与计算。其他无法解析的数值会提示所在行。
+- 报告包含分组名称和统计结果。分享报告前请检查是否包含敏感信息，避免将自己的数据或报告提交到公开仓库。
+- 开发者可运行 `python3 -m unittest discover -s tests -v` 复现[测试](tests/test_draft.py)。
+
+## 从统计结果到论文初稿
+
+[DataSense](https://www.datasense.cc/?utm_source=github&utm_medium=readme) 提供六类在线服务。如果想进一步分析等候时间与满意度的关系，可以选**数据分析**。已有结果，想制作汇报图，可以选**绘图**。需要把研究方法、结果和讨论写成初稿，可以按投稿或分章要求选择**期刊论文**或**学位论文**。
 
 [![以目标成果为起点，沿实证写作、分析与论述、图形表达三个方向选择六条生产线](assets/map.png)](assets/map.svg)
 
@@ -87,4 +111,6 @@
 
 ## 开源范围
 
-[需求整理工具](brief.html)、本文和两张图的源文件（[生产线导图](assets/map.svg) · [工作流程图](assets/workflow.svg)）按 [MIT 许可证](LICENSE) 开放。许可证范围限于本仓库文件。图中的三组分类用于帮助选服务，六条生产线的具体实现由 DataSense 主站维护。
+本仓库的 [Python 统计工具](draft.py)、[需求整理工具](brief.html)、虚构示例、测试、文档和图形按 [MIT 许可证](LICENSE) 开放。可编辑的图形包括[封面](assets/draft.svg)、[生产线导图](assets/map.svg)和[工作流程图](assets/workflow.svg)。
+
+离线工具独立运行。DataSense 主站的分析、写作、绘图和交付流程由主站维护，核心脚本、内部提示词和后台服务均不包含在本仓库中。
