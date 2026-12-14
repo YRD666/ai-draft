@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
 /report.html
+/clean.csv
+/long.csv
+/lunch.svg
+/overview.md
+/scores.md
+/excerpt.md
+/outline.md
+/references.md
+/satisfaction.html

@@ -8,7 +8,7 @@
 
 英文 *draft* 意为「初稿」。**DRAFT** 也由五个关键词的首字母组成，分别是 **D**ata（数据）、**R**esearch（研究）、**A**nalysis（分析）、**F**igures（图表）和 **T**ext（文本）。
 
-这个仓库有两个可离线使用的工具。用 [draft.py](draft.py) 把 CSV 转成带图表的统计报告，或用 [brief.html](brief.html) 整理研究需求。两个工具都不需要账号、API 密钥或联网。
+这里有 **9 个 Python 工具和 1 个浏览器工具**。用 [draft.py](draft.py) 生成统计报告，用 [脚本工具箱](scripts/) 清理数据、绘图、整理表格和写作材料，或打开 [brief.html](brief.html) 准备研究需求。全部可以离线运行，无需账号和 API 密钥。
 
 ## 快速开始 · 用 Python 生成一份统计报告
 
@@ -32,7 +32,57 @@ python3 draft.py examples/lunch.csv --value 满意度 -o satisfaction.html
 
 - 空字段、`NA`、`N/A`、`null` 和 `NaN` 计为缺失，数值 0 参与计算。其他无法解析的数值会提示所在行。
 - 报告包含分组名称和统计结果。分享报告前请检查是否包含敏感信息，避免将自己的数据或报告提交到公开仓库。
-- 开发者可运行 `python3 -m unittest discover -s tests -v` 复现[测试](tests/test_draft.py)。
+- 开发者可运行 `python3 -m unittest discover -s tests -v` 复现[测试](tests/)。
+
+## 脚本工具箱
+
+每个脚本都支持 `--help`。从仓库根目录运行，保留整个 `scripts/` 目录。命令会新建文件，重复运行时请更换 `-o` 后的文件名。
+
+| 任务 | 脚本 | 输出 |
+| --- | --- | --- |
+| 清理字段两端空白，可选统一缺失标记和去重 | [clean.py](scripts/clean.py) | CSV |
+| 查看每列的缺失比例、不同值数量与数值范围 | [describe.py](scripts/describe.py) | Markdown 概览 |
+| 比较不同组的频数或组内比例 | [crosstab.py](scripts/crosstab.py) | Markdown 交叉表 |
+| 比较两个数值列，按组着色，显示重合点 | [scatter.py](scripts/scatter.py) | SVG 散点图 |
+| 把多个指标列展开为多行 | [melt.py](scripts/melt.py) | 长表 CSV |
+| 选择列、调整列顺序、截取前几行 | [table.py](scripts/table.py) | Markdown 表格 |
+| 提取一至六级井号标题，略过围栏代码块 | [outline.py](scripts/outline.py) | 分层提纲 |
+| 按原顺序整理文献条目和链接 | [references.py](scripts/references.py) | 编号文献清单 |
+
+### 示例一 · 等候时间与满意度
+
+先看每一列缺了多少数据，再比较三个窗口的评分分布。脚本默认保留重复行，两次独立观测可能得到相同结果。仅在确认有重复录入时给 `clean.py` 加 `--deduplicate`。
+
+```bash
+python3 scripts/clean.py examples/lunch.csv --normalize-missing -o clean.csv
+python3 scripts/describe.py clean.csv -o overview.md
+python3 scripts/crosstab.py clean.csv --rows 窗口 --cols 满意度 --percent -o scores.md
+python3 scripts/scatter.py clean.csv --x 等候分钟 --y 满意度 --group 窗口 -o lunch.svg
+```
+
+打开 `scores.md` 能看到二号窗口有 75% 的记录打了 4 分。交叉表只用窗口和满意度，两列都完整，所以包含 12 条记录。散点图还需要等候时间，因此只显示 11 条有效记录。图中有两条记录重合在「12 分钟、3 分」，用较大的圆点表示。
+
+![按窗口分组的等候时间与满意度散点图](examples/lunch.svg)
+
+### 示例二 · 把宽表整理成论文附表
+
+沿用上一步的 `clean.csv`。每条记录有两个指标，展开后共 24 行，空值也保留。第二条命令将前 6 行转为可以粘贴到 Markdown 文稿的表格。
+
+```bash
+python3 scripts/melt.py clean.csv --columns 等候分钟 满意度 -o long.csv
+python3 scripts/table.py long.csv --columns 窗口 指标 数值 --limit 6 -o excerpt.md
+```
+
+### 示例三 · 整理提纲与参考文献
+
+使用[示例文稿](examples/paper.md)和[虚构文献](examples/references.csv)，可以单独运行下面两条命令。
+
+```bash
+python3 scripts/outline.py examples/paper.md -o outline.md
+python3 scripts/references.py examples/references.csv -o references.md
+```
+
+文献 CSV 必须有「题名」，可选「作者」「年份」「来源」「链接」。脚本只整理已有条目，不联网查证或补写资料。投稿前请核对来源并按期刊要求调整格式。
 
 ## 从统计结果到论文初稿
 
@@ -111,6 +161,6 @@ python3 draft.py examples/lunch.csv --value 满意度 -o satisfaction.html
 
 ## 开源范围
 
-本仓库的 [Python 统计工具](draft.py)、[需求整理工具](brief.html)、虚构示例、测试、文档和图形按 [MIT 许可证](LICENSE) 开放。可编辑的图形包括[封面](assets/draft.svg)、[生产线导图](assets/map.svg)和[工作流程图](assets/workflow.svg)。
+本仓库的 [Python 统计工具](draft.py)、[脚本工具箱](scripts/)、[需求整理工具](brief.html)、虚构示例、测试、文档和图形按 [MIT 许可证](LICENSE) 开放。可编辑的图形包括[封面](assets/draft.svg)、[生产线导图](assets/map.svg)和[工作流程图](assets/workflow.svg)。
 
 离线工具独立运行。DataSense 主站的分析、写作、绘图和交付流程由主站维护，核心脚本、内部提示词和后台服务均不包含在本仓库中。
