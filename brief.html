@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI DRAFT | DataSense 研究需求整理</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0a172b;color:#eff6ff;font:16px/1.65 system-ui,sans-serif;margin:0}
+main{width:min(960px,92%);margin:5vh auto}
+strong,a{color:#5eead4}
+h1{font-size:clamp(26px,5vw,40px);margin:12px 0}
+p{color:#bccfe5;margin:8px 0 22px}
+section{background:#13253e;padding:clamp(16px,4vw,36px);border-radius:22px;border:1px solid #314661}
+select,textarea,button,a{font:inherit;border-radius:10px;padding:10px 14px}
+select,textarea{display:block;width:100%;color:inherit;background:#0a172b;border:1px solid #526983;margin:6px 0 18px}
+textarea{resize:vertical;min-height:100px}
+button,a{display:inline-block;cursor:pointer;color:#d9fefa;border:1px solid #5eead4;background:transparent;text-decoration:none}
+a{background:#5eead4;color:#09152b;font-weight:bold}
+button:hover,a:hover{background:#b6fff3;color:#09152b}
+div{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<main>
+<strong>DataSense　/　AI DRAFT</strong>
+<h1>写一份清楚的研究需求</h1>
+<p>离线填写，导出后可复制到主站。页面不会上传或保存输入内容，关闭前请下载。</p>
+<section>
+<label>想拿到什么成果？<select id="choice"></select></label>
+<p id="hint"></p>
+<label>希望解决的问题<textarea id="goal" rows="3"></textarea></label>
+<label>已有材料及用途<textarea id="materials" rows="2" placeholder="只描述材料即可，请勿填写个人信息。"></textarea></label>
+<label>交付要求<textarea id="output" rows="2" placeholder="例如中文报告，图表标注单位，注明缺失情况。"></textarea></label>
+<div>
+<button id="example">载入虚构示例</button>
+<button id="download">下载需求单 .txt</button>
+<a id="site" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<p id="note" role="status"></p>
+</section>
+</main>
+<script>
+const services = {
+  analysis: ['数据分析','准备原始数据、变量含义和研究问题。','食堂等候时间较长的学生，满意度是否也较低？','匿名问卷，等候时间按分钟记录，满意度为 1 至 5 分。','说明样本量、缺失情况与关联强度，避免因果推断。'],
+  paper: ['期刊论文','准备研究数据、背景与目标，指定语言，可附范文。','探讨食堂等候时间与满意度的关系。','匿名问卷、变量说明及目标期刊投稿要求。','中文期刊初稿，说明抽样局限，并附分析图表。'],
+  thesis: ['学位论文','准备研究数据和至少一篇范文，说明研究背景与语言。','如何评价校园食堂的高峰期服务体验？','问卷原始数据、学校范文和章节要求。','中文分章初稿，将样本说明放入方法章，组间比较放入结果章。'],
+  writeup: ['专题论文','说明主题、背景、语言、层次及字数范围，无需原始数据。','错峰就餐和分流窗口各适用于什么场景？','食堂管理制度与两份校园服务案例。','本科层次，中文 3000 至 3500 字，先列大纲，区分案例与建议。'],
+  drawing: ['绘图','准备数据文件，说明变量、单位和用途，可附样式参考图。','展示三个窗口午餐时段排队人数的变化。','每十分钟记录一次各窗口排队人数。','分窗口绘制折线，横轴为时间，纵轴为人数，缺测处断开。'],
+  flowchart: ['流程图','写出起点、步骤、判断条件和终点，可附流程文档。','把问卷回收和筛选过程画成流程图。','收到问卷后，先判断是否重复，再检查必填项。','重复则剔除，缺项则转人工复核，完整则入库。提供 draw.io 文件。']
+};
+const byId = id => document.getElementById(id);
+const choice = byId('choice');
+const fields = ['goal','materials','output'].map(byId);
+const drafts = new Map();
+let active;
+for (const [key,[title]] of Object.entries(services)) {
+  choice.add(new Option(title,key));
+}
+function showService() {
+  if (active) drafts.set(active, fields.map(field => field.value));
+  active = choice.value;
+  const [title,hint,question] = services[active];
+  fields.forEach((field,i) => field.value = drafts.get(active)?.[i] ?? '');
+  fields[0].placeholder = question;
+  byId('hint').textContent = hint;
+  byId('site').textContent = '前往主站 · ' + title + ' ↗';
+  byId('site').href = 'https://www.datasense.cc/?service=' + active + '&utm_source=github&utm_medium=brief';
+  byId('note').textContent = '';
+}
+choice.onchange = showService;
+showService();
+byId('example').onclick = () => {
+  if (fields.some(f => f.value) && !confirm('用示例替换当前服务的内容？')) return;
+  fields.forEach((field,i) => field.value = services[active][i+2]);
+  byId('note').textContent = '当前为虚构示例，请根据自己的材料修改。';
+};
+byId('download').onclick = () => {
+  const labels = ['研究问题','已有材料','交付要求'];
+  const lines = fields.map((f,i) => labels[i] + '｜' + (f.value.trim() || '待补充'));
+  const file = new Blob(['\ufeff',services[active][0],'需求单\n\n',lines.join('\n\n')], {type:'text/plain;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'DataSense-' + active + '.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</html>

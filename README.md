@@ -1,1 +1,90 @@
-# ai-draft
+[![DataSense · AI DRAFT | AI 数据分析与论文写作导航](assets/draft.png)](https://www.datasense.cc/?utm_source=github&utm_medium=readme&utm_content=draft)
+
+**[进入 DataSense 主站 ↗](https://www.datasense.cc/?utm_source=github&utm_medium=readme)　·　[比较六项服务](https://www.datasense.cc/services?utm_source=github&utm_medium=readme)　·　[使用指南](https://www.datasense.cc/guide?utm_source=github&utm_medium=readme)**
+
+# AI DRAFT ｜ AI 数据分析与论文写作
+
+**From Data to Draft.** 从原始数据到论文初稿。
+
+英文 *draft* 意为「初稿」。**DRAFT** 也由五个关键词的首字母组成，分别是 **D**ata（数据）、**R**esearch（研究）、**A**nalysis（分析）、**F**igures（图表）和 **T**ext（文本）。
+
+[DataSense](https://www.datasense.cc/?utm_source=github&utm_medium=readme) 是一个 AI 数据分析与论文写作平台。你可以在这里选择服务、整理研究需求，再带着需求单前往主站。
+
+手里有一份问卷，想知道两组人的回答相差多少？选**数据分析**。已经算好了结果，只想做一张汇报图？选**绘图**。如果想把研究方法、结果和讨论写成初稿，再按投稿或分章要求选择**期刊论文**或**学位论文**。
+
+这个仓库开放了可离线运行的需求整理工具、六组虚构示例和架构图源文件。统计计算、论文生成和制图服务在主站运行，核心脚本和后台服务不随仓库分发。
+
+[![以目标成果为起点，沿实证写作、分析与论述、图形表达三个方向选择六条生产线](assets/map.png)](assets/map.svg)
+
+## 从想拿到的成果开始
+
+点击服务名，主站会打开对应的需求填写页面。
+
+| 生产线 | 开始前准备 | 主要成果 |
+| --- | --- | --- |
+| [期刊论文 Paper ↗](https://www.datasense.cc/?service=paper&utm_source=github&utm_medium=readme) | 原始研究数据、背景或分析目标、语言。可附期刊要求和范文 | 含方法、结果和讨论的期刊初稿 |
+| [学位论文 Thesis ↗](https://www.datasense.cc/?service=thesis&utm_source=github&utm_medium=readme) | 原始数据、至少一篇范文、背景或目标、语言 | 按章节组织的学位论文初稿 |
+| [专题论文 Writeup ↗](https://www.datasense.cc/?service=writeup&utm_source=github&utm_medium=readme) | 主题和背景，确认语言、层次和字数范围 | 围绕资料展开论证的专题初稿 |
+| [数据分析 Analysis ↗](https://www.datasense.cc/?service=analysis&utm_source=github&utm_medium=readme) | 数据文件、变量含义、需要回答的问题 | 统计结果、解读及相关表图 |
+| [绘图 Drawing ↗](https://www.datasense.cc/?service=drawing&utm_source=github&utm_medium=readme) | 数据、变量和展示重点。可附样式参考图 | 图表预览与绘图文件 |
+| [流程图 Flowchart ↗](https://www.datasense.cc/?service=flowchart&utm_source=github&utm_medium=readme) | 起点、步骤、条件分支和终点 | 流程预览和可编辑的 draw.io 源文件 |
+
+## 离线整理需求
+
+1. 打开 [单文件工具](brief.html)，在 GitHub 文件页选择「Download raw file」，或下载整个仓库的 ZIP 并解压。
+2. 用浏览器打开 [brief.html](brief.html)，选择服务，点击「载入虚构示例」，再换成自己的问题、材料和交付要求。
+3. 下载中文 TXT 需求单。点击「前往主站」后，手动粘贴需求并按页面提示补充材料。
+
+工具无需安装依赖。切换服务时会临时保留各自的草稿，刷新或关闭页面前请下载。主站链接只带服务名称和来源标记，填写内容不会随链接发送。请勿在公开 Issue 中上传研究数据、个人信息或未发表稿件。
+
+## 六条生产线如何工作
+
+下图概括主站的业务流程和分工。不同任务需要确认的内容有所不同，具体文件以项目实际生成为准。
+
+[![描述需求、明确方案、按服务处理、查看交付。模型辅助理解与表达，程序负责计算和文件整理，使用者负责确认与复核。](assets/workflow.png)](assets/workflow.svg)
+
+用同一个虚构课题「校园食堂的午餐体验」看看六种任务分别怎样处理。每条线都可以单独开始。
+
+### 01　期刊论文 · 围绕一个研究问题组织证据
+
+**研究问题 → 分析方案 → 统计结果与图表 → 期刊初稿**
+
+例如研究等候时间与满意度的关系。先明确等候时间的单位和评分方式，再围绕同一个问题组织分析。方法部分交代样本和计算方式，结果部分呈现数据，讨论部分说明抽样局限。单次问卷中的关联不能直接解释为因果关系。
+
+### 02　学位论文 · 按学校要求分章
+
+**范文与课题 → 章节结构 → 分析与图表 → 分章初稿**
+
+例如评价高峰期服务体验。范文用来参考章节结构，研究结论来自自己的材料。抽样方法放在研究设计章，不同时段的满意度比较放在结果章，改进建议再回到这些结果逐项讨论。
+
+### 03　专题论文 · 从资料形成论证
+
+**主题与资料 → 确认大纲 → 按观点组织材料 → 专题初稿**
+
+例如比较错峰就餐和增设分流窗口。可以用管理制度和案例讨论两种措施各自的适用条件，无需原始数据。若要估计平均等候时间缩短了几分钟，还需要实际观测记录和相应分析。
+
+### 04　数据分析 · 回答数值问题
+
+**数据与变量说明 → 明确分析方案 → 统计计算 → 结果解读**
+
+例如比较两个食堂的满意度。先弄清一行代表一名学生还是一次就餐，再处理缺失记录、汇总各组人数与评分。阅读报告时，除了看差异大小，也要看样本构成是否可比。
+
+### 05　绘图 · 把变量映射到图形
+
+**数据与用途 → 选择图形和坐标 → 绘制图表 → 预览与下载**
+
+例如把时间放在横轴、排队人数放在纵轴，用不同颜色区分窗口。缺测时段留空，避免把没有记录误画成零人。首页绘图需要数据，参考图用于说明样式。只有原图时，可登录后在「新建绘图」中选择「复刻已有图」。
+
+### 06　流程图 · 让每个判断都有去向
+
+**文字步骤 → 提取判断条件 → 连接分支 → 预览与 draw.io 源文件**
+
+例如收到问卷后先判断是否重复。重复的问卷剔除，其余问卷继续检查必填项。缺项的转人工复核，完整的进入数据表。下载源文件后，可以在 draw.io 中调整节点、文字和连线。
+
+**[带着需求去主站 ↗](https://www.datasense.cc/?utm_source=github&utm_medium=readme&utm_content=workflow)　·　[了解工作方法](https://www.datasense.cc/methodology?utm_source=github&utm_medium=readme)**
+
+论文类成果供作者复核。使用前请核对原始数据、计算结果、引用来源和图表标注，并遵守所在机构及目标期刊的要求。
+
+## 开源范围
+
+[需求整理工具](brief.html)、本文和两张图的源文件（[生产线导图](assets/map.svg) · [工作流程图](assets/workflow.svg)）按 [MIT 许可证](LICENSE) 开放。许可证范围限于本仓库文件。图中的三组分类用于帮助选服务，六条生产线的具体实现由 DataSense 主站维护。

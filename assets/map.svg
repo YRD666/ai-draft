@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<defs>
+<radialGradient id="glow" cx="13%" cy="52%" r="75%"><stop stop-color="#15395a"/><stop offset="1" stop-color="#09152b"/></radialGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#98b8dc" opacity=".2"/></pattern>
+</defs>
+<rect width="1440" height="900" rx="32" fill="url(#glow)"/>
+<rect width="1440" height="900" rx="32" fill="url(#grid)"/>
+<text x="60" y="76" font-size="43" font-weight="700" text-anchor="start" fill="#5eead4">DataSense</text>
+<text x="318" y="75" font-size="38" font-weight="700" text-anchor="start" fill="#fff">六条生产线</text>
+<text x="1380" y="72" font-size="22" font-weight="700" text-anchor="end" fill="#a8bad3">01   /   SERVICE MAP</text>
+<path d="M60 113H1380" stroke="#324760" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M266 505 C342 505 308 269 390 269" stroke="#5eead4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="376" y="216" width="208" height="106" fill="#12243e" stroke="#5eead4" stroke-width="1.5" rx="24"/>
+<text x="480" y="265" font-size="30" font-weight="700" text-anchor="middle" fill="#5eead4">实证写作</text>
+<text x="480" y="299" font-size="17" font-weight="700" text-anchor="middle" fill="#bdcde4">RESEARCH</text>
+<path d="M584 269 C627 269 603 218 651 218" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="642" y="174" width="738" height="88" fill="#13233d" stroke="#31425d" stroke-width="1.5" rx="18"/>
+<rect x="661" y="199" width="5" height="38" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="2"/>
+<text x="686" y="228" font-size="29" font-weight="700" text-anchor="start" fill="#5eead4">期刊论文</text>
+<text x="845" y="227" font-size="25" font-weight="400" text-anchor="start" fill="#d5dfef">研究数据 + 问题</text>
+<path d="M1100 218h32m-9 -9l9 9 -9 9" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1160" y="227" font-size="25" font-weight="700" text-anchor="start" fill="#fff">期刊论文初稿</text>
+<path d="M584 269 C627 269 603 320 651 320" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="642" y="276" width="738" height="88" fill="#13233d" stroke="#31425d" stroke-width="1.5" rx="18"/>
+<rect x="661" y="301" width="5" height="38" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="2"/>
+<text x="686" y="330" font-size="29" font-weight="700" text-anchor="start" fill="#5eead4">学位论文</text>
+<text x="845" y="329" font-size="25" font-weight="400" text-anchor="start" fill="#d5dfef">研究数据 + 范文</text>
+<path d="M1100 320h32m-9 -9l9 9 -9 9" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1160" y="329" font-size="25" font-weight="700" text-anchor="start" fill="#fff">分章节初稿</text>
+<path d="M266 505 C342 505 308 505 390 505" stroke="#a9baff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="376" y="452" width="208" height="106" fill="#12243e" stroke="#a9baff" stroke-width="1.5" rx="24"/>
+<text x="480" y="501" font-size="30" font-weight="700" text-anchor="middle" fill="#a9baff">分析与论述</text>
+<text x="480" y="535" font-size="17" font-weight="700" text-anchor="middle" fill="#bdcde4">INSIGHT</text>
+<path d="M584 505 C627 505 603 454 651 454" stroke="#a9baff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="642" y="410" width="738" height="88" fill="#13233d" stroke="#31425d" stroke-width="1.5" rx="18"/>
+<rect x="661" y="435" width="5" height="38" fill="#a9baff" stroke="#a9baff" stroke-width="1.5" rx="2"/>
+<text x="686" y="464" font-size="29" font-weight="700" text-anchor="start" fill="#a9baff">数据分析</text>
+<text x="845" y="463" font-size="25" font-weight="400" text-anchor="start" fill="#d5dfef">数据 + 研究问题</text>
+<path d="M1100 454h32m-9 -9l9 9 -9 9" stroke="#a9baff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1160" y="463" font-size="25" font-weight="700" text-anchor="start" fill="#fff">统计报告与解读</text>
+<path d="M584 505 C627 505 603 556 651 556" stroke="#a9baff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="642" y="512" width="738" height="88" fill="#13233d" stroke="#31425d" stroke-width="1.5" rx="18"/>
+<rect x="661" y="537" width="5" height="38" fill="#a9baff" stroke="#a9baff" stroke-width="1.5" rx="2"/>
+<text x="686" y="566" font-size="29" font-weight="700" text-anchor="start" fill="#a9baff">专题论文</text>
+<text x="845" y="565" font-size="25" font-weight="400" text-anchor="start" fill="#d5dfef">主题 + 背景资料</text>
+<path d="M1100 556h32m-9 -9l9 9 -9 9" stroke="#a9baff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1160" y="565" font-size="25" font-weight="700" text-anchor="start" fill="#fff">专题论文初稿</text>
+<path d="M266 505 C342 505 308 741 390 741" stroke="#ffc887" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="376" y="688" width="208" height="106" fill="#12243e" stroke="#ffc887" stroke-width="1.5" rx="24"/>
+<text x="480" y="737" font-size="30" font-weight="700" text-anchor="middle" fill="#ffc887">图形表达</text>
+<text x="480" y="771" font-size="17" font-weight="700" text-anchor="middle" fill="#bdcde4">VISUALS</text>
+<path d="M584 741 C627 741 603 690 651 690" stroke="#ffc887" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="642" y="646" width="738" height="88" fill="#13233d" stroke="#31425d" stroke-width="1.5" rx="18"/>
+<rect x="661" y="671" width="5" height="38" fill="#ffc887" stroke="#ffc887" stroke-width="1.5" rx="2"/>
+<text x="686" y="700" font-size="29" font-weight="700" text-anchor="start" fill="#ffc887">绘图</text>
+<text x="845" y="699" font-size="25" font-weight="400" text-anchor="start" fill="#d5dfef">数据 + 展示重点</text>
+<path d="M1100 690h32m-9 -9l9 9 -9 9" stroke="#ffc887" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1160" y="699" font-size="25" font-weight="700" text-anchor="start" fill="#fff">数据图表</text>
+<path d="M584 741 C627 741 603 792 651 792" stroke="#ffc887" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="642" y="748" width="738" height="88" fill="#13233d" stroke="#31425d" stroke-width="1.5" rx="18"/>
+<rect x="661" y="773" width="5" height="38" fill="#ffc887" stroke="#ffc887" stroke-width="1.5" rx="2"/>
+<text x="686" y="802" font-size="29" font-weight="700" text-anchor="start" fill="#ffc887">流程图</text>
+<text x="845" y="801" font-size="25" font-weight="400" text-anchor="start" fill="#d5dfef">步骤 + 判断条件</text>
+<path d="M1100 792h32m-9 -9l9 9 -9 9" stroke="#ffc887" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1160" y="801" font-size="25" font-weight="700" text-anchor="start" fill="#fff">可编辑流程图</text><circle cx="170" cy="505" r="138" fill="none" stroke="#4dabc5" opacity="0.38"/><circle cx="170" cy="505" r="120" fill="none" stroke="#4dabc5" opacity="0.38"/><circle cx="170" cy="505" r="103" fill="#0e2037" stroke="#4dabc5" opacity="1"/>
+<rect x="132" y="469" width="8" height="17" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="4"/>
+<rect x="149" y="451" width="8" height="35" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="4"/>
+<rect x="166" y="436" width="8" height="50" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="4"/>
+<rect x="183" y="457" width="8" height="29" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="4"/>
+<rect x="200" y="444" width="8" height="42" fill="#5eead4" stroke="#5eead4" stroke-width="1.5" rx="4"/>
+<text x="170" y="535" font-size="30" font-weight="700" text-anchor="middle" fill="#fff">你想得到</text>
+<text x="170" y="574" font-size="30" font-weight="700" text-anchor="middle" fill="#fff">什么？</text>
+</svg>

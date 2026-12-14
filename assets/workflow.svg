@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="568" viewBox="0 0 1440 568" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<defs>
+<radialGradient id="glow" cx="13%" cy="52%" r="75%"><stop stop-color="#15395a"/><stop offset="1" stop-color="#09152b"/></radialGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#98b8dc" opacity=".2"/></pattern>
+</defs>
+<rect width="1440" height="568" rx="32" fill="#f2f6fc"/>
+<rect width="1440" height="568" rx="32" fill="url(#grid)"/>
+<text x="55" y="75" font-size="39" font-weight="700" text-anchor="start" fill="#112a46">从材料到交付</text>
+<text x="1380" y="72" font-size="22" font-weight="700" text-anchor="end" fill="#47668a">02   /   WORKFLOW</text>
+<rect x="54" y="124" width="305" height="225" fill="white" stroke="#ccdaeb" stroke-width="1.5" rx="24"/>
+<text x="78" y="181" font-size="26" font-weight="700" text-anchor="start" fill="#097571">01</text>
+<text x="136" y="183" font-size="31" font-weight="700" text-anchor="start" fill="#112a46">描述需求</text>
+<text x="78" y="255" font-size="25" font-weight="400" text-anchor="start" fill="#395775">说明问题与读者</text>
+<text x="78" y="300" font-size="25" font-weight="400" text-anchor="start" fill="#395775">准备数据或资料</text>
+<path d="M371 228l9 9 -9 9" stroke="#167e82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="395" y="124" width="305" height="225" fill="white" stroke="#ccdaeb" stroke-width="1.5" rx="24"/>
+<text x="419" y="181" font-size="26" font-weight="700" text-anchor="start" fill="#097571">02</text>
+<text x="477" y="183" font-size="31" font-weight="700" text-anchor="start" fill="#112a46">明确方案</text>
+<text x="419" y="255" font-size="25" font-weight="400" text-anchor="start" fill="#395775">补充缺少的信息</text>
+<text x="419" y="300" font-size="25" font-weight="400" text-anchor="start" fill="#395775">按需确认方案或大纲</text>
+<path d="M712 228l9 9 -9 9" stroke="#167e82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736" y="124" width="305" height="225" fill="white" stroke="#ccdaeb" stroke-width="1.5" rx="24"/>
+<text x="760" y="181" font-size="26" font-weight="700" text-anchor="start" fill="#097571">03</text>
+<text x="818" y="183" font-size="31" font-weight="700" text-anchor="start" fill="#112a46">分线处理</text>
+<text x="760" y="255" font-size="25" font-weight="400" text-anchor="start" fill="#395775">计算统计结果</text>
+<text x="760" y="300" font-size="25" font-weight="400" text-anchor="start" fill="#395775">组织文字或绘制图形</text>
+<path d="M1053 228l9 9 -9 9" stroke="#167e82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="1077" y="124" width="305" height="225" fill="white" stroke="#ccdaeb" stroke-width="1.5" rx="24"/>
+<text x="1101" y="181" font-size="26" font-weight="700" text-anchor="start" fill="#097571">04</text>
+<text x="1159" y="183" font-size="31" font-weight="700" text-anchor="start" fill="#112a46">查看交付</text>
+<text x="1101" y="255" font-size="25" font-weight="400" text-anchor="start" fill="#395775">预览并下载成果</text>
+<text x="1101" y="300" font-size="25" font-weight="400" text-anchor="start" fill="#395775">复核后按需提出修改</text>
+<rect x="54" y="387" width="444" height="134" fill="#112a46" stroke="#112a46" stroke-width="1.5" rx="0"/>
+<text x="80" y="438" font-size="28" font-weight="700" text-anchor="start" fill="#5eead4">模型</text>
+<text x="80" y="487" font-size="24" font-weight="400" text-anchor="start" fill="#fff">理解需求、组织文字、解释结果</text>
+<rect x="498" y="387" width="444" height="134" fill="#112a46" stroke="#112a46" stroke-width="1.5" rx="0"/>
+<text x="524" y="438" font-size="28" font-weight="700" text-anchor="start" fill="#adcbff">程序</text>
+<text x="524" y="487" font-size="24" font-weight="400" text-anchor="start" fill="#fff">处理数据、执行计算、整理文件</text>
+<rect x="942" y="387" width="444" height="134" fill="#112a46" stroke="#112a46" stroke-width="1.5" rx="0"/>
+<text x="968" y="438" font-size="28" font-weight="700" text-anchor="start" fill="#ffd49e">使用者</text>
+<text x="968" y="487" font-size="24" font-weight="400" text-anchor="start" fill="#fff">确认目标、核对证据与结论</text>
+</svg>
